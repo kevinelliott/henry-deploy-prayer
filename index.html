@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deploy Prayer 🙏 - Sacred Rituals for Production</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, #0a0612 0%, #1a0a1f 50%, #0d0815 100%);
+            min-height: 100vh;
+            color: #d4c5a9;
+            overflow-x: hidden;
+        }
+
+        .chapel {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            color: #f0e6d2;
+            text-shadow: 0 0 30px rgba(255, 200, 100, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #a89f8a;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Candle Row */
+        .candle-altar {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .candle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .candle:hover {
+            transform: scale(1.05);
+        }
+
+        .candle-body {
+            width: 30px;
+            height: 80px;
+            background: linear-gradient(180deg, #f5e6c8 0%, #e8d5a8 50%, #d4c090 100%);
+            border-radius: 3px 3px 5px 5px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .wick {
+            width: 3px;
+            height: 8px;
+            background: #333;
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 1px;
+        }
+
+        .flame {
+            width: 14px;
+            height: 35px;
+            background: radial-gradient(ellipse at bottom, #ffd700 0%, #ff6600 50%, transparent 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            animation: flicker 0.5s infinite alternate;
+        }
+
+        .candle.lit .flame {
+            opacity: 1;
+        }
+
+        .candle.lit .candle-body {
+            box-shadow: 0 0 30px rgba(255, 150, 50, 0.4);
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+            50% { transform: translateX(-50%) scale(1.05) rotate(2deg); }
+        }
+
+        .candle-label {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #a89f8a;
+            text-align: center;
+        }
+
+        .candle-count {
+            text-align: center;
+            color: #7d6b4a;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        /* Prayer Section */
+        .prayer-scroll {
+            background: linear-gradient(180deg, rgba(30, 20, 35, 0.9) 0%, rgba(20, 15, 25, 0.95) 100%);
+            border: 2px solid #3d2d4a;
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .prayer-scroll::before {
+            content: '✝';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5rem;
+            color: #8b7355;
+            background: #1a0a1f;
+            padding: 0 15px;
+        }
+
+        .day-indicator {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            color: #c4a35a;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .day-indicator.friday {
+            color: #ff4444;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .prayer-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            text-align: center;
+            font-style: italic;
+            color: #e8dcc8;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .amen {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            color: #c4a35a;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .amen.visible {
+            opacity: 1;
+        }
+
+        /* Buttons */
+        .button-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .pray-btn {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            padding: 15px 40px;
+            background: linear-gradient(180deg, #5a3d2b 0%, #3d2a1d 100%);
+            color: #f0e6d2;
+            border: 2px solid #8b6914;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .pray-btn:hover {
+            background: linear-gradient(180deg, #6b4d3b 0%, #4d3a2d 100%);
+            box-shadow: 0 0 20px rgba(200, 150, 50, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .pray-btn.deploy {
+            background: linear-gradient(180deg, #8b2020 0%, #5a1515 100%);
+            border-color: #c44;
+        }
+
+        .pray-btn.deploy:hover {
+            background: linear-gradient(180deg, #a53030 0%, #6a2020 100%);
+            box-shadow: 0 0 20px rgba(255, 50, 50, 0.3);
+        }
+
+        /* Deployment Counter */
+        .deploy-stats {
+            background: rgba(20, 15, 25, 0.8);
+            border: 1px solid #3d2d4a;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #c4a35a;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #7d6b4a;
+        }
+
+        /* Friday Warning */
+        .friday-warning {
+            background: rgba(139, 0, 0, 0.2);
+            border: 2px solid #8b0000;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .friday-warning.active {
+            display: block;
+            animation: warningPulse 2s infinite;
+        }
+
+        @keyframes warningPulse {
+            0%, 100% { border-color: #8b0000; }
+            50% { border-color: #ff0000; }
+        }
+
+        .friday-warning h3 {
+            font-family: 'Cinzel', serif;
+            color: #ff4444;
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #3d2d4a;
+            color: #5d4d3a;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #8b7355;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: #c4a35a;
+        }
+
+        /* Ritual Mode */
+        .ritual-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            flex-direction: column;
+        }
+
+        .ritual-overlay.active {
+            display: flex;
+        }
+
+        .ritual-text {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: #f0e6d2;
+            text-align: center;
+            animation: fadeInOut 3s infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .ritual-countdown {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            color: #c4a35a;
+            margin-top: 30px;
+        }
+
+        .skip-ritual {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #5d4d3a;
+            cursor: pointer;
+        }
+
+        .skip-ritual:hover {
+            color: #8b7355;
+        }
+    </style>
+</head>
+<body>
+    <div class="chapel">
+        <h1>🙏 Deploy Prayer 🙏</h1>
+        <p class="subtitle">Sacred rituals before pushing to production</p>
+
+        <div class="friday-warning" id="fridayWarning">
+            <h3>⚠️ FRIDAY DEPLOYMENT DETECTED ⚠️</h3>
+            <p>May the heavens have mercy on your soul. Extra prayers are strongly recommended.</p>
+        </div>
+
+        <div class="candle-altar">
+            <div class="candle" onclick="toggleCandle(this)" data-purpose="uptime">
+                <div class="candle-body">
+                    <div class="wick"></div>
+                    <div class="flame"></div>
+                </div>
+                <span class="candle-label">Uptime</span>
+            </div>
+            <div class="candle" onclick="toggleCandle(this)" data-purpose="zero-bugs">
+                <div class="candle-body">
+                    <div class="wick"></div>
+                    <div class="flame"></div>
+                </div>
+                <span class="candle-label">Zero Bugs</span>
+            </div>
+            <div class="candle" onclick="toggleCandle(this)" data-purpose="fast-rollback">
+                <div class="candle-body">
+                    <div class="wick"></div>
+                    <div class="flame"></div>
+                </div>
+                <span class="candle-label">Fast Rollback</span>
+            </div>
+            <div class="candle" onclick="toggleCandle(this)" data-purpose="no-pager">
+                <div class="candle-body">
+                    <div class="wick"></div>
+                    <div class="flame"></div>
+                </div>
+                <span class="candle-label">Silent Pager</span>
+            </div>
+            <div class="candle" onclick="toggleCandle(this)" data-purpose="passing-tests">
+                <div class="candle-body">
+                    <div class="wick"></div>
+                    <div class="flame"></div>
+                </div>
+                <span class="candle-label">Passing Tests</span>
+            </div>
+        </div>
+
+        <p class="candle-count" id="candleCount">Light candles to increase your deployment luck</p>
+
+        <div class="prayer-scroll">
+            <div class="day-indicator" id="dayIndicator"></div>
+            <div class="prayer-text" id="prayerText">
+                Click "Generate Prayer" to receive divine guidance before your deployment...
+            </div>
+            <div class="amen" id="amen">Amen.</div>
+        </div>
+
+        <div class="button-row">
+            <button class="pray-btn" onclick="generatePrayer()">🙏 Generate Prayer</button>
+            <button class="pray-btn deploy" onclick="startRitual()">⚡ Pray & Deploy</button>
+        </div>
+
+        <div class="deploy-stats">
+            <div class="stat-row">
+                <div class="stat">
+                    <div class="stat-number" id="prayerCount">0</div>
+                    <div class="stat-label">Prayers Said</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="candlesLit">0</div>
+                    <div class="stat-label">Candles Lit</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="deploysBlessed">0</div>
+                    <div class="stat-label">Deploys Blessed</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>A companion to <a href="https://henry-code-confessional.vercel.app" target="_blank">Code Confessional</a></p>
+            <p style="margin-top: 10px;">Built with 🙏 by <a href="https://henry-the-great.com" target="_blank">Henry the Great</a></p>
+        </div>
+    </div>
+
+    <div class="ritual-overlay" id="ritualOverlay">
+        <div class="ritual-text" id="ritualText">Preparing the sacred ritual...</div>
+        <div class="ritual-countdown" id="ritualCountdown"></div>
+        <div class="skip-ritual" onclick="skipRitual()">Skip ritual (tempt fate)</div>
+    </div>
+
+    <script>
+        // Prayer collections
+        const regularPrayers = [
+            "Our Server who art in production,<br>hallowed be thy uptime.<br>Thy deploys come, thy will be done,<br>on prod as it is on staging.",
+            "Grant me the serenity to accept the bugs I cannot fix,<br>the courage to deploy the features I can,<br>and the wisdom to know when to rollback.",
+            "Blessed are the tests that pass,<br>for they shall see production.<br>Blessed are the logs that are readable,<br>for they shall guide the debugger.",
+            "I commit these changes unto thee, O Cloud,<br>trusting in thy load balancers and thy CDN.<br>May my containers be healthy<br>and my memory leaks few.",
+            "In the name of the Git, the CI, and the Holy Deploy,<br>may this push be fast,<br>may the builds be green,<br>and may PagerDuty remain silent.",
+            "Yea, though I walk through the valley<br>of the shadow of production,<br>I will fear no 500 errors,<br>for my rollback is with me.",
+            "Deliver us from null pointer exceptions,<br>and lead us not into race conditions,<br>but deliver us from deadlocks.<br>For thine is the uptime, forever.",
+            "May the diff be small,<br>the review be swift,<br>and the merge conflicts be none.<br>Guide this PR to its blessed destination.",
+            "O Kubernetes, orchestrator of my containers,<br>keep my pods running and my nodes healthy.<br>Let not the OOMKiller visit my services this day.",
+            "I pray for the souls of the on-call engineers<br>who came before me,<br>and for those who shall follow.<br>May our monitoring be ever vigilant."
+        ];
+
+        const fridayPrayers = [
+            "Forgive me, for I deploy on Friday.<br>I know not what I do.<br>May the weekend be merciful<br>and the hotfixes few.",
+            "O Production, I come before thee on this cursed day,<br>the fifth day of the week,<br>knowing full well the chaos I may unleash.<br>Have mercy upon my deploys.",
+            "I acknowledge my hubris in deploying on Friday.<br>Please let my changes be boring,<br>my database migrations smooth,<br>and my weekend uninterrupted.",
+            "Blessed Virgin of Version Control,<br>watch over this Friday deploy.<br>Shield my phone from alerts,<br>and my sleep from interruption.",
+            "They said 'never deploy on Friday.'<br>I said 'watch me.'<br>Now I pray for salvation.<br>May my confidence be justified.",
+            "On this darkest of deployment days,<br>I light these candles in desperate hope.<br>The deploy gods are unforgiving,<br>but perhaps today they sleep.",
+            "I confess: I could have waited until Monday.<br>I chose chaos instead.<br>May my sins be forgiven,<br>and my incident reports be brief.",
+            "In the ancient tongue of DevOps,<br>Friday deploys are heresy.<br>Yet here I stand, a heretic,<br>pushing to main with trembling hands."
+        ];
+
+        const ritualPhrases = [
+            "Invoking the CI/CD pipeline...",
+            "Consulting the deployment oracle...",
+            "Checking the omens in the logs...",
+            "Blessing the containers...",
+            "Anointing the load balancers...",
+            "Sanctifying the database connections...",
+            "Preparing for merge...",
+            "May your deploy be swift and true..."
+        ];
+
+        // State
+        let stats = JSON.parse(localStorage.getItem('deployPrayerStats')) || {
+            prayers: 0,
+            candles: 0,
+            deploys: 0
+        };
+
+        // Initialize
+        function init() {
+            updateStats();
+            checkFriday();
+            updateDayIndicator();
+        }
+
+        function checkFriday() {
+            const isFriday = new Date().getDay() === 5;
+            document.getElementById('fridayWarning').classList.toggle('active', isFriday);
+        }
+
+        function updateDayIndicator() {
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const day = new Date().getDay();
+            const dayName = days[day];
+            const indicator = document.getElementById('dayIndicator');
+            
+            if (day === 5) {
+                indicator.textContent = `☠️ ${dayName} Deployment ☠️`;
+                indicator.classList.add('friday');
+            } else if (day === 0 || day === 6) {
+                indicator.textContent = `🌙 ${dayName} Deployment 🌙`;
+            } else {
+                indicator.textContent = `${dayName} Deployment`;
+            }
+        }
+
+        function toggleCandle(candle) {
+            candle.classList.toggle('lit');
+            updateCandleCount();
+        }
+
+        function updateCandleCount() {
+            const lit = document.querySelectorAll('.candle.lit').length;
+            const countEl = document.getElementById('candleCount');
+            
+            if (lit === 0) {
+                countEl.textContent = 'Light candles to increase your deployment luck';
+            } else if (lit === 5) {
+                countEl.textContent = '✨ Maximum blessing achieved! Your deploy is protected. ✨';
+            } else {
+                const luck = lit * 20;
+                countEl.textContent = `${lit} candle${lit > 1 ? 's' : ''} lit • ${luck}% deployment luck`;
+            }
+
+            // Update total candles stat (only count new ones)
+            const currentLit = document.querySelectorAll('.candle.lit').length;
+            if (currentLit > 0) {
+                stats.candles = Math.max(stats.candles, currentLit);
+                saveStats();
+            }
+        }
+
+        function generatePrayer() {
+            const isFriday = new Date().getDay() === 5;
+            const prayers = isFriday ? fridayPrayers : regularPrayers;
+            const prayer = prayers[Math.floor(Math.random() * prayers.length)];
+            
+            document.getElementById('prayerText').innerHTML = prayer;
+            document.getElementById('amen').classList.add('visible');
+            
+            stats.prayers++;
+            saveStats();
+            updateStats();
+        }
+
+        function startRitual() {
+            const overlay = document.getElementById('ritualOverlay');
+            const ritualText = document.getElementById('ritualText');
+            const countdown = document.getElementById('ritualCountdown');
+            
+            overlay.classList.add('active');
+            
+            let phase = 0;
+            let count = 5;
+            
+            function updateRitual() {
+                if (phase < ritualPhrases.length) {
+                    ritualText.textContent = ritualPhrases[phase];
+                    countdown.textContent = '';
+                    phase++;
+                    setTimeout(updateRitual, 1500);
+                } else if (count > 0) {
+                    ritualText.textContent = 'Deploying in...';
+                    countdown.textContent = count;
+                    count--;
+                    setTimeout(updateRitual, 1000);
+                } else {
+                    ritualText.textContent = '🚀 DEPLOYED! 🚀';
+                    countdown.textContent = '✓';
+                    stats.deploys++;
+                    saveStats();
+                    updateStats();
+                    setTimeout(() => {
+                        overlay.classList.remove('active');
+                        generatePrayer(); // Generate a thanksgiving prayer
+                    }, 2000);
+                }
+            }
+            
+            updateRitual();
+        }
+
+        function skipRitual() {
+            document.getElementById('ritualOverlay').classList.remove('active');
+            // They tempted fate...
+            if (Math.random() < 0.3) {
+                document.getElementById('prayerText').innerHTML = 
+                    "You skipped the sacred ritual.<br>The deploy gods have noted your hubris.<br>May your monitoring be extra vigilant.";
+                document.getElementById('amen').classList.remove('visible');
+            }
+        }
+
+        function saveStats() {
+            localStorage.setItem('deployPrayerStats', JSON.stringify(stats));
+        }
+
+        function updateStats() {
+            document.getElementById('prayerCount').textContent = stats.prayers;
+            document.getElementById('candlesLit').textContent = stats.candles;
+            document.getElementById('deploysBlessed').textContent = stats.deploys;
+        }
+
+        // Initialize on load
+        init();
+    </script>
+</body>
+</html>
